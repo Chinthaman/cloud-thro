@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Team — Intern Training Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080C12;
+  --bg2:#0D1420;
+  --bg3:#111B2E;
+  --card:#0F1929;
+  --border:#1E2D45;
+  --border2:#243347;
+  --text:#E8F0FF;
+  --text2:#8BA0C0;
+  --text3:#4A6080;
+  --accent:#00D4FF;
+  --accent2:#0099CC;
+  --accent-dim:rgba(0,212,255,0.1);
+  --accent-glow:rgba(0,212,255,0.15);
+  --green:#00FF88;
+  --green-dim:rgba(0,255,136,0.1);
+  --amber:#FFB800;
+  --amber-dim:rgba(255,184,0,0.1);
+  --red:#FF4D6A;
+  --red-dim:rgba(255,77,106,0.1);
+  --purple:#A855F7;
+  --purple-dim:rgba(168,85,247,0.1);
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'Sora',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.brand-icon{width:32px;height:32px;background:var(--accent-dim);border:1px solid var(--accent2);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.brand-icon svg{width:16px;height:16px;fill:var(--accent)}
+.brand-name{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent);letter-spacing:0.05em}
+.brand-sub{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.intern-badge{margin-top:12px;display:flex;align-items:center;gap:8px;background:var(--green-dim);border:1px solid rgba(0,255,136,0.2);border-radius:6px;padding:6px 10px}
+.intern-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.85)}}
+.intern-text{font-size:11px;color:var(--green);font-family:var(--mono)}
+
+.nav-section{padding:16px 12px 4px}
+.nav-label{font-size:10px;font-family:var(--mono);color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;padding:0 8px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:all 0.2s;border:1px solid transparent;margin-bottom:2px;text-decoration:none;color:var(--text2);font-size:13px}
+.nav-item:hover{background:var(--bg3);color:var(--text);border-color:var(--border)}
+.nav-item.active{background:var(--accent-dim);color:var(--accent);border-color:rgba(0,212,255,0.25)}
+.nav-item svg{width:14px;height:14px;flex-shrink:0;opacity:0.7}
+.nav-item.active svg{opacity:1}
+.nav-badge{margin-left:auto;font-size:10px;font-family:var(--mono);background:var(--bg3);padding:2px 6px;border-radius:3px;color:var(--text3)}
+.nav-item.active .nav-badge{background:rgba(0,212,255,0.15);color:var(--accent)}
+
+.progress-section{padding:16px 20px;margin-top:auto;border-top:1px solid var(--border)}
+.progress-label{font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:8px;display:flex;justify-content:space-between}
+.progress-bar{height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;width:0%;transition:width 0.8s ease}
+
+/* MAIN CONTENT */
+.main{overflow-y:auto}
+.section{display:none;padding:40px 48px;min-height:100vh}
+.section.active{display:block}
+
+/* HERO SECTION */
+.hero{padding:60px 48px 48px;background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,255,0.04) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid rgba(0,212,255,0.25);padding:4px 12px;border-radius:4px;margin-bottom:20px;background:var(--accent-dim)}
+.hero h1{font-size:clamp(28px,4vw,44px);font-weight:600;line-height:1.15;margin-bottom:14px;letter-spacing:-0.02em}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:16px;color:var(--text2);max-width:600px;line-height:1.65;margin-bottom:32px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat{text-align:left}
+.stat-num{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--text);display:block}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:12px;color:var(--text3);font-family:var(--mono)}
+
+/* GRID CARDS */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;transition:border-color 0.2s,transform 0.2s}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.card-accent{border-left:3px solid var(--accent)}
+.card-green{border-left:3px solid var(--green)}
+.card-amber{border-left:3px solid var(--amber)}
+.card-purple{border-left:3px solid var(--purple)}
+.card-red{border-left:3px solid var(--red)}
+
+.card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:16px}
+.icon-blue{background:var(--accent-dim);border:1px solid rgba(0,212,255,0.2)}
+.icon-green{background:var(--green-dim);border:1px solid rgba(0,255,136,0.2)}
+.icon-amber{background:var(--amber-dim);border:1px solid rgba(255,184,0,0.2)}
+.icon-purple{background:var(--purple-dim);border:1px solid rgba(168,85,247,0.2)}
+.icon-red{background:var(--red-dim);border:1px solid rgba(255,77,106,0.2)}
+
+.card h3{font-size:14px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.card p{font-size:13px;color:var(--text2);line-height:1.55}
+
+/* SECTION HEADERS */
+.section-header{margin-bottom:32px}
+.section-tag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.section-tag::before{content:'';width:16px;height:1px;background:var(--accent)}
+.section-title{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-0.02em;margin-bottom:10px}
+.section-desc{font-size:14px;color:var(--text2);max-width:600px;line-height:1.65}
+
+/* PHASE BLOCKS */
+.phase{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;overflow:hidden}
+.phase-header{padding:18px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background 0.2s;user-select:none}
+.phase-header:hover{background:var(--bg3)}
+.phase-num{font-family:var(--mono);font-size:11px;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,212,255,0.3);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.phase-title{font-size:15px;font-weight:500;flex:1}
+.phase-meta{font-size:12px;color:var(--text3);font-family:var(--mono)}
+.phase-arrow{color:var(--text3);transition:transform 0.3s;font-size:18px;line-height:1}
+.phase-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.phase-body.open{display:block}
+.phase-header.expanded .phase-arrow{transform:rotate(180deg)}
+
+/* TASK LIST */
+.task-list{list-style:none;margin-top:16px}
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.task-item:last-child{border-bottom:none}
+.task-check{width:18px;height:18px;border:1.5px solid var(--border2);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;background:var(--bg3)}
+.task-check.done{background:var(--green-dim);border-color:var(--green)}
+.task-check.done::after{content:'✓';font-size:11px;color:var(--green);font-weight:600}
+.task-content{flex:1}
+.task-content h4{font-size:13px;font-weight:500;margin-bottom:3px;transition:color 0.2s}
+.task-item.done .task-content h4{color:var(--text3);text-decoration:line-through}
+.task-content p{font-size:12px;color:var(--text3);line-height:1.5}
+.task-tag{font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:3px;margin-top:5px;display:inline-block}
+.tag-blue{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,212,255,0.2)}
+.tag-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,255,136,0.2)}
+.tag-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,184,0,0.2)}
+.tag-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(168,85,247,0.2)}
+.tag-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,77,106,0.2)}
+
+/* CODE BLOCK */
+.code-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:var(--mono);font-size:12px;color:var(--text2);overflow-x:auto;margin:12px 0;line-height:1.7}
+.code-block .cmd{color:var(--accent)}
+.code-block .comment{color:var(--text3)}
+.code-block .str{color:var(--green)}
+.code-block .key{color:var(--amber)}
+
+/* INFO BOXES */
+.info-box{border-radius:8px;padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.55;border-left:3px solid}
+.info-tip{background:var(--accent-dim);border-color:var(--accent);color:var(--text2)}
+.info-tip strong{color:var(--accent)}
+.info-warn{background:var(--amber-dim);border-color:var(--amber);color:var(--text2)}
+.info-warn strong{color:var(--amber)}
+.info-important{background:var(--red-dim);border-color:var(--red);color:var(--text2)}
+.info-important strong{color:var(--red)}
+.info-success{background:var(--green-dim);border-color:var(--green);color:var(--text2)}
+.info-success strong{color:var(--green)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg3);font-size:11px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text2)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3);color:var(--text)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:24px 0}
+
+/* CLOUD DIAGRAM */
+.cloud-diagram{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.cloud-provider{flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+.cloud-provider h4{font-size:12px;font-family:var(--mono);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.cloud-aws{color:#FF9900}
+.cloud-gcp{color:#4285F4}
+.cloud-azure{color:#0089D6}
+.service-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;background:var(--bg3);border:1px solid var(--border2);padding:4px 8px;border-radius:4px;margin:3px;color:var(--text2);font-family:var(--mono)}
+
+/* TOOL CHIPS */
+.tool-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tool-chip{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);padding:6px 12px;border-radius:6px;font-size:12px;font-family:var(--mono);color:var(--text2);transition:all 0.2s;cursor:default}
+.tool-chip:hover{border-color:var(--border2);color:var(--text)}
+.tool-dot{width:6px;height:6px;border-radius:50%}
+
+/* AI SECTION */
+.ai-card{background:var(--card);border:1px solid;border-radius:10px;padding:18px;transition:all 0.2s}
+.ai-claude{border-color:rgba(168,85,247,0.3);background:linear-gradient(135deg,var(--card),rgba(168,85,247,0.04))}
+.ai-openai{border-color:rgba(0,255,136,0.2);background:linear-gradient(135deg,var(--card),rgba(0,255,136,0.03))}
+.ai-card h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.ai-card p{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.55}
+.feature-list{list-style:none}
+.feature-list li{font-size:12px;color:var(--text2);padding:4px 0;display:flex;align-items:center;gap:7px}
+.feature-list li::before{content:'▸';color:var(--accent);font-size:10px}
+
+/* CHECKLIST COMPLETE */
+.complete-banner{background:var(--green-dim);border:1px solid rgba(0,255,136,0.25);border-radius:8px;padding:14px 18px;display:none;align-items:center;gap:12px;margin-top:16px}
+.complete-banner.show{display:flex}
+.complete-banner span{font-size:13px;color:var(--green)}
+
+/* WEEK PLAN */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;transition:all 0.2s}
+.day-card:hover{border-color:var(--border2)}
+.day-label{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;margin-bottom:6px}
+.day-focus{font-size:12px;font-weight:500;color:var(--text);margin-bottom:8px;line-height:1.3}
+.day-tag-list{display:flex;flex-direction:column;gap:3px;align-items:center}
+
+/* TOOLTIP */
+[data-tooltip]{position:relative}
+[data-tooltip]:hover::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-size:11px;padding:5px 10px;border-radius:5px;white-space:nowrap;z-index:100;font-family:var(--mono);pointer-events:none}
+
+/* SCROLLTOP */
+.scroll-top{position:fixed;bottom:24px;right:24px;width:36px;height:36px;background:var(--bg2);border:1px solid var(--border2);border-radius:8px;display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:18px;z-index:99;transition:all 0.2s}
+.scroll-top:hover{border-color:var(--accent);color:var(--accent)}
+.scroll-top.visible{display:flex}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:relative;height:auto}
+  .section{padding:24px 20px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">CLOUD.OPS</div>
+        <div class="brand-sub">Training Portal</div>
+      </div>
+    </div>
+    <div class="intern-badge">
+      <div class="intern-dot"></div>
+      <span class="intern-text">Intern — Day 1 Active</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <a class="nav-item active" onclick="nav('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+      <span class="nav-badge">Start</span>
+    </a>
+    <a class="nav-item" onclick="nav('week')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Week-by-Week Plan
+      <span class="nav-badge">4 wks</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Core Modules</div>
+    <a class="nav-item" onclick="nav('onboarding')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Onboarding Ops
+      <span class="nav-badge">M1</span>
+    </a>
+    <a class="nav-item" onclick="nav('cloud')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+      Multi-Cloud
+      <span class="nav-badge">M2</span>
+    </a>
+    <a class="nav-item" onclick="nav('services')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Dev Services
+      <span class="nav-badge">M3</span>
+    </a>
+    <a class="nav-item" onclick="nav('ai')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      AI & LLM Work
+      <span class="nav-badge">M4</span>
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Reference</div>
+    <a class="nav-item" onclick="nav('checklist')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      My Checklist
+      <span class="nav-badge" id="check-count">0/0</span>
+    </a>
+    <a class="nav-item" onclick="nav('glossary')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Glossary
+    </a>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="prog-pct" style="color:var(--green);font-family:var(--mono)">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME SECTION -->
+<section class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-tag">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+      Training Program v1.0
+    </div>
+    <h1>Welcome to <span>Cloud Ops</span><br>Intern Training</h1>
+    <p class="hero-sub">You're joining a multi-cloud infrastructure team. This portal walks you from zero to confident — covering onboarding workflows, AWS/GCP/Azure, essential dev services, and AI integrations. Work through each module at your own pace.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num"><span>4</span> Modules</span><span class="stat-label">Core areas</span></div>
+      <div class="stat"><span class="stat-num"><span>4</span> Weeks</span><span class="stat-label">Training timeline</span></div>
+      <div class="stat"><span class="stat-num"><span>3</span> Clouds</span><span class="stat-label">AWS · GCP · Azure</span></div>
+      <div class="stat"><span class="stat-num"><span>12+</span> Tools</span><span class="stat-label">Services & platforms</span></div>
+    </div>
+  </div>
+
+  <div style="padding:36px 48px 0">
+    <div class="section-header">
+      <div class="section-tag">Start Here</div>
+      <h2 class="section-title">Your Learning Path</h2>
+      <p class="section-desc">Four modules in sequence. Don't skip ahead — each one builds on the last.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:32px">
+      <div class="card card-accent" style="cursor:pointer" onclick="nav('onboarding')">
+        <div class="card-icon icon-blue">👤</div>
+        <h3>Module 1 — Onboarding Operations</h3>
+        <p>Email provisioning, Workfast invite flows, asset tracking and allocation procedures. The first thing every new employee touches — you'll own this.</p>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="task-tag tag-blue">Email Setup</span>
+          <span class="task-tag tag-blue">Workfast</span>
+          <span class="task-tag tag-blue">Asset Mgmt</span>
+        </div>
+      </div>
+      <div class="card card-green" style="cursor:pointer" onclick="nav('cloud')">
+        <div class="card-icon icon-green">☁️</div>
+        <h3>Module 2 — Multi-Cloud Infrastructure</h3>
+        <p>AWS, GCP, and Azure — core services, IAM, networking, cost management and monitoring. This is the engine room of everything we do.</p>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="task-tag tag-green">AWS</span>
+          <span class="task-tag tag-green">GCP</span>
+          <span class="task-tag tag-green">Azure</span>
+        </div>
+      </div>
+      <div class="card card-amber" style="cursor:pointer" onclick="nav('services')">
+        <div class="card-icon icon-amber">⚡</div>
+        <h3>Module 3 — Developer Services Stack</h3>
+        <p>MongoDB, PlanetScale, Bunny CDN, Vercel, Cloudflare, SendGrid — the tools that run on top of cloud. Learn what each does and when to use it.</p>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="task-tag tag-amber">Vercel</span>
+          <span class="task-tag tag-amber">Cloudflare</span>
+          <span class="task-tag tag-amber">MongoDB</span>
+        </div>
+      </div>
+      <div class="card card-purple" style="cursor:pointer" onclick="nav('ai')">
+        <div class="card-icon icon-purple">🤖</div>
+        <h3>Module 4 — AI & LLM Integration</h3>
+        <p>Working with Claude and OpenAI APIs — prompt engineering, model selection, API key management, cost controls, and real project patterns.</p>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="task-tag tag-purple">Claude</span>
+          <span class="task-tag tag-purple">OpenAI</span>
+          <span class="task-tag tag-purple">API Ops</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box info-tip">
+      <strong>How to use this portal:</strong> Open each module from the sidebar. Read the concepts, expand the phases, and tick off tasks as you complete them. Your progress saves in this browser session. Ask your manager questions as you go — no question is too basic.
+    </div>
+  </div>
+</section>
+
+<!-- WEEK PLAN SECTION -->
+<section class="section" id="sec-week">
+  <div class="section-header">
+    <div class="section-tag">Timeline</div>
+    <h2 class="section-title">4-Week Training Plan</h2>
+    <p class="section-desc">Structured week by week — lighter at the start, deeper as you ramp up.</p>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <h3 style="font-size:15px;margin-bottom:12px;color:var(--text2);font-family:var(--mono)">// Week 1 — Foundations &amp; Onboarding</h3>
+    <div class="week-grid">
+      <div class="day-card"><div class="day-label">Mon</div><div class="day-focus">Portal setup + team intro</div><div class="day-tag-list"><span class="task-tag tag-blue">Onboarding</span></div></div>
+      <div class="day-card"><div class="day-label">Tue</div><div class="day-focus">Email provisioning workflow</div><div class="day-tag-list"><span class="task-tag tag-blue">Email</span></div></div>
+      <div class="day-card"><div class="day-label">Wed</div><div class="day-focus">Workfast + Slack setup</div><div class="day-tag-list"><span class="task-tag tag-blue">Tools</span></div></div>
+      <div class="day-card"><div class="day-label">Thu</div><div class="day-focus">Asset allocation SOP</div><div class="day-tag-list"><span class="task-tag tag-blue">Assets</span></div></div>
+      <div class="day-card"><div class="day-label">Fri</div><div class="day-focus">Review + Q&amp;A with manager</div><div class="day-tag-list"><span class="task-tag tag-green">Review</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <h3 style="font-size:15px;margin-bottom:12px;color:var(--text2);font-family:var(--mono)">// Week 2 — Cloud Fundamentals</h3>
+    <div class="week-grid">
+      <div class="day-card"><div class="day-label">Mon</div><div class="day-focus">AWS Console + IAM basics</div><div class="day-tag-list"><span class="task-tag tag-green">AWS</span></div></div>
+      <div class="day-card"><div class="day-label">Tue</div><div class="day-focus">EC2, S3, RDS overview</div><div class="day-tag-list"><span class="task-tag tag-green">AWS</span></div></div>
+      <div class="day-card"><div class="day-label">Wed</div><div class="day-focus">GCP Console + GKE intro</div><div class="day-tag-list"><span class="task-tag tag-blue">GCP</span></div></div>
+      <div class="day-card"><div class="day-label">Thu</div><div class="day-focus">Azure AD + Subscriptions</div><div class="day-tag-list"><span class="task-tag tag-purple">Azure</span></div></div>
+      <div class="day-card"><div class="day-label">Fri</div><div class="day-focus">Multi-cloud comparison</div><div class="day-tag-list"><span class="task-tag tag-amber">Compare</span></div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px">
+    <h3 style="font-size:15px;margin-bottom:12px;color:var(--text2);font-family:var(--mono)">// Week 3 — Dev Services Stack</h3>
+    <div class="week-grid">
+      <div class="day-card"><div class="day-label">Mon</div><div class="day-focus">MongoDB Atlas setup</div><div class="day-tag-list"><span class="task-tag tag-green">DB</span></div></div>
+      <div class="day-card"><div class="day-label">Tue</div><div class="day-focus">Vercel + Cloudflare DNS</div><div class="day-tag-list"><span class="task-tag tag-amber">Deploy</span></div></div>
+      <div class="day-card"><div class="day-label">Wed</div><div class="day-focus">SendGrid email setup</div><div class="day-tag-list"><span class="task-tag tag-blue">Email</span></div></div>
+      <div class="day-card"><div class="day-label">Thu</div><div class="day-focus">Bunny CDN + PlanetScale</div><div class="day-tag-list"><span class="task-tag tag-amber">CDN/DB</span></div></div>
+      <div class="day-card"><div class="day-label">Fri</div><div class="day-focus">End-to-end flow practice</div><div class="day-tag-list"><span class="task-tag tag-green">Hands-on</span></div></div>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="font-size:15px;margin-bottom:12px;color:var(--text2);font-family:var(--mono)">// Week 4 — AI Integrations + Wrap-up</h3>
+    <div class="week-grid">
+      <div class="day-card"><div class="day-label">Mon</div><div class="day-focus">Claude API basics</div><div class="day-tag-list"><span class="task-tag tag-purple">AI</span></div></div>
+      <div class="day-card"><div class="day-label">Tue</div><div class="day-focus">OpenAI API + compare</div><div class="day-tag-list"><span class="task-tag tag-purple">AI</span></div></div>
+      <div class="day-card"><div class="day-label">Wed</div><div class="day-focus">Prompt engineering</div><div class="day-tag-list"><span class="task-tag tag-purple">Prompts</span></div></div>
+      <div class="day-card"><div class="day-label">Thu</div><div class="day-focus">Real project walkthrough</div><div class="day-tag-list"><span class="task-tag tag-amber">Project</span></div></div>
+      <div class="day-card"><div class="day-label">Fri</div><div class="day-focus">Final review + sign-off</div><div class="day-tag-list"><span class="task-tag tag-green">✓ Done</span></div></div>
+    </div>
+  </div>
+
+  <div class="info-box info-warn" style="margin-top:24px">
+    <strong>Manager note:</strong> This timeline is a guide. Adjust based on comfort — some topics may need more time, others less. The goal is depth over speed.
+  </div>
+</section>
+
+<!-- MODULE 1: ONBOARDING -->
+<section class="section" id="sec-onboarding">
+  <div class="section-header">
+    <div class="section-tag">Module 1</div>
+    <h2 class="section-title">Onboarding Operations</h2>
+    <p class="section-desc">Every new employee experience starts with you. You'll handle email provisioning, platform invites, and device allocation. This has to be zero-error — it's the first impression the company makes.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 1.1</span>
+      <span class="phase-title">Email Creation & Provisioning</span>
+      <span class="phase-meta">Google Workspace / M365</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <p style="font-size:13px;color:var(--text2);margin-top:12px">When a new hire is confirmed, you'll create their official company email before their start date. Follow this exact sequence.</p>
+
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px">// Google Workspace steps</p>
+          <ul class="feature-list">
+            <li>Login to <strong style="color:var(--accent)">admin.google.com</strong> with admin credentials</li>
+            <li>Directory → Add new user</li>
+            <li>Set name, username format: <code style="color:var(--green);font-family:var(--mono);font-size:11px">firstname.lastname@company.com</code></li>
+            <li>Assign to correct Organizational Unit (OU)</li>
+            <li>Set temporary password, force reset on first login</li>
+            <li>Assign licenses: Workspace Business Plus</li>
+            <li>Add to relevant Google Groups (team, dept)</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px">// Naming conventions</p>
+          <div class="code-block">
+<span class="comment"># Standard format</span>
+<span class="str">john.doe@company.com</span>
+
+<span class="comment"># If name conflict exists</span>
+<span class="str">john.doe2@company.com</span>
+
+<span class="comment"># Aliases (after creation)</span>
+<span class="str">jdoe@company.com</span>
+<span class="str">j.doe@company.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box info-important">
+        <strong>Critical:</strong> Never reuse old email addresses. Even if an employee left, their address stays archived. Always create a net-new address.
+      </div>
+
+      <ul class="task-list" id="tasks-email">
+        <li class="task-item" onclick="toggleTask(this,'tasks-email')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand Google Workspace Admin Console layout</h4><p>Navigate to admin.google.com, explore Users, Groups, and OUs sections</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-email')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Create a test email account (sandbox)</h4><p>Ask manager for sandbox credentials and create a test@... account</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-email')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Practice adding user to Google Group</h4><p>Add test user to engineering@... group</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-email')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Document the email creation SOP</h4><p>Write it down in your own words — if you can explain it, you own it</p><span class="task-tag tag-amber">Task</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 1.2</span>
+      <span class="phase-title">Workfast Invite & Setup</span>
+      <span class="phase-meta">Team communication tool</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <p style="font-size:13px;color:var(--text2);margin-top:12px">After email is created, you invite the new hire to Workfast — the team's primary communication and project hub. The email must exist before this step.</p>
+
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px">// Invite sequence</p>
+          <ul class="feature-list">
+            <li>Go to Workfast admin panel</li>
+            <li>Team Settings → Invite Members</li>
+            <li>Enter their new company email</li>
+            <li>Select their role: Member / Manager / Admin</li>
+            <li>Add to relevant projects and channels</li>
+            <li>Send invite — they'll receive setup instructions</li>
+            <li>Follow up if invite not accepted in 24h</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px">// Channels to add new members to</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Channel</th><th>For</th></tr>
+              <tr><td style="font-family:var(--mono);font-size:12px">#general</td><td>Everyone</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:12px">#cloud-ops</td><td>Cloud team</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:12px">#deployments</td><td>Engineers</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:12px">#incidents</td><td>All tech</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:12px">#ai-team</td><td>AI role</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <ul class="task-list" id="tasks-workfast">
+        <li class="task-item" onclick="toggleTask(this,'tasks-workfast')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Explore Workfast admin panel with manager</h4><p>Understand the invite flow, role types, and channel structure</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-workfast')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Practice invite flow on test account</h4><p>Invite test user, assign role, add to channels</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-workfast')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Learn how to revoke access</h4><p>Equally important — when someone leaves, access must be removed same-day</p><span class="task-tag tag-amber">Critical</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 1.3</span>
+      <span class="phase-title">Asset Allocation</span>
+      <span class="phase-meta">Hardware + software licenses</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <p style="font-size:13px;color:var(--text2);margin-top:12px">Every employee gets assigned hardware and software. You track this in our asset register — accuracy matters because it affects billing, audits, and offboarding.</p>
+
+      <div class="grid-3" style="margin:16px 0">
+        <div class="card card-accent">
+          <div class="card-icon icon-blue">💻</div>
+          <h3>Hardware</h3>
+          <p>Laptop, monitor, peripherals. Log serial number, purchase date, assigned to whom. Tag each device.</p>
+        </div>
+        <div class="card card-green">
+          <div class="card-icon icon-green">🔑</div>
+          <h3>Software Licenses</h3>
+          <p>IDE licenses, design tools, productivity apps. Assign seats in each platform — don't over-provision.</p>
+        </div>
+        <div class="card card-amber">
+          <div class="card-icon icon-amber">📋</div>
+          <h3>Cloud Access</h3>
+          <p>AWS IAM users, GCP service accounts, Azure AD roles. Minimum permission principle — only what they need.</p>
+        </div>
+      </div>
+
+      <div class="info-box info-tip">
+        <strong>Principle of Least Privilege:</strong> When assigning cloud access, always grant the minimum permissions needed for the role. An intern should not have production write access. A designer should not have database admin rights.
+      </div>
+
+      <ul class="task-list" id="tasks-asset">
+        <li class="task-item" onclick="toggleTask(this,'tasks-asset')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Review our asset register (spreadsheet/tool)</h4><p>Understand the columns: Asset ID, Type, Serial, Assigned To, Date, Status</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-asset')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Log a sample asset allocation entry</h4><p>Practice entry for a fictional "Jane Doe" joining the team</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-asset')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand offboarding asset return process</h4><p>What happens when someone leaves — checklist of things to reclaim and deactivate</p><span class="task-tag tag-amber">Important</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2: CLOUD -->
+<section class="section" id="sec-cloud">
+  <div class="section-header">
+    <div class="section-tag">Module 2</div>
+    <h2 class="section-title">Multi-Cloud Infrastructure</h2>
+    <p class="section-desc">We operate across AWS, GCP, and Azure simultaneously. Each cloud has its strengths — you need to understand all three and know which service lives where.</p>
+  </div>
+
+  <div class="cloud-diagram">
+    <div class="cloud-provider">
+      <h4 class="cloud-aws">☁ Amazon Web Services</h4>
+      <span class="service-pill">EC2</span><span class="service-pill">S3</span><span class="service-pill">RDS</span><span class="service-pill">Lambda</span>
+      <span class="service-pill">CloudFront</span><span class="service-pill">Route 53</span><span class="service-pill">IAM</span>
+      <span class="service-pill">ECS/EKS</span><span class="service-pill">CloudWatch</span>
+    </div>
+    <div class="cloud-provider">
+      <h4 class="cloud-gcp">☁ Google Cloud Platform</h4>
+      <span class="service-pill">GKE</span><span class="service-pill">Cloud Run</span><span class="service-pill">BigQuery</span>
+      <span class="service-pill">Cloud Storage</span><span class="service-pill">Pub/Sub</span><span class="service-pill">Firebase</span>
+      <span class="service-pill">Cloud SQL</span><span class="service-pill">Vertex AI</span>
+    </div>
+    <div class="cloud-provider">
+      <h4 class="cloud-azure">☁ Microsoft Azure</h4>
+      <span class="service-pill">Azure AD</span><span class="service-pill">App Service</span><span class="service-pill">AKS</span>
+      <span class="service-pill">Blob Storage</span><span class="service-pill">Functions</span>
+      <span class="service-pill">Azure DevOps</span><span class="service-pill">Monitor</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 2.1</span>
+      <span class="phase-title">AWS — Core Services</span>
+      <span class="phase-meta">Primary cloud provider</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:12px">AWS is our heaviest-used cloud. Most of the compute and storage lives here. Understand these services first:</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Service</th><th>What it does</th><th>When we use it</th></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">EC2</td><td>Virtual machines</td><td>Backend services, long-running jobs</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">S3</td><td>Object storage</td><td>Files, backups, static assets</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">RDS</td><td>Managed databases</td><td>PostgreSQL / MySQL workloads</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">Lambda</td><td>Serverless functions</td><td>Event-driven, short-lived tasks</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">CloudFront</td><td>CDN</td><td>Frontend delivery, caching</td></tr>
+              <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">IAM</td><td>Access control</td><td>Every user and service permission</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:8px">// IAM — Most critical to understand</p>
+          <div class="code-block">
+<span class="comment"># Check your current identity</span>
+<span class="cmd">aws sts get-caller-identity</span>
+
+<span class="comment"># List S3 buckets</span>
+<span class="cmd">aws s3 ls</span>
+
+<span class="comment"># List EC2 instances</span>
+<span class="cmd">aws ec2 describe-instances \</span>
+<span class="cmd">  --region ap-south-1 \</span>
+<span class="cmd">  --output table</span>
+
+<span class="comment"># Check IAM user permissions</span>
+<span class="cmd">aws iam list-attached-user-policies \</span>
+<span class="cmd">  --user-name intern-user</span>
+          </div>
+          <div class="info-box info-tip" style="margin-top:8px">
+            <strong>Install:</strong> AWS CLI v2 from aws.amazon.com/cli — this is your main tool.
+          </div>
+        </div>
+      </div>
+
+      <ul class="task-list" id="tasks-aws">
+        <li class="task-item" onclick="toggleTask(this,'tasks-aws')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Install and configure AWS CLI</h4><p>aws configure — set access key, secret, region (ap-south-1)</p><span class="task-tag tag-green">Setup</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-aws')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Explore AWS Console — navigate to EC2, S3, RDS</h4><p>Know where everything lives before you need it urgently</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-aws')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand IAM policies: inline vs managed</h4><p>Read two existing IAM policies and explain in your own words what they allow</p><span class="task-tag tag-amber">Study</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-aws')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Set up CloudWatch alert (with manager)</h4><p>Create a billing alert at $50 threshold for your sandbox account</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 2.2</span>
+      <span class="phase-title">GCP — Core Services</span>
+      <span class="phase-meta">Google Cloud Platform</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <ul class="feature-list">
+            <li><strong style="color:var(--text)">GKE</strong> — Kubernetes cluster management. Most of our containerized apps run here</li>
+            <li><strong style="color:var(--text)">Cloud Run</strong> — Fully managed serverless containers. Simpler than GKE for smaller services</li>
+            <li><strong style="color:var(--text)">BigQuery</strong> — Data warehouse for analytics queries. Fast on large datasets</li>
+            <li><strong style="color:var(--text)">Pub/Sub</strong> — Async messaging between services. Decouples producers and consumers</li>
+            <li><strong style="color:var(--text)">Vertex AI</strong> — Google's ML platform. We use for model deployment</li>
+            <li><strong style="color:var(--text)">Firebase</strong> — Realtime DB + Auth for frontend-heavy projects</li>
+          </ul>
+        </div>
+        <div>
+          <div class="code-block">
+<span class="comment"># GCloud CLI — authenticate</span>
+<span class="cmd">gcloud auth login</span>
+<span class="cmd">gcloud config set project PROJECT_ID</span>
+
+<span class="comment"># List GKE clusters</span>
+<span class="cmd">gcloud container clusters list</span>
+
+<span class="comment"># Get credentials for a cluster</span>
+<span class="cmd">gcloud container clusters \</span>
+<span class="cmd">  get-credentials CLUSTER_NAME \</span>
+<span class="cmd">  --region asia-south1</span>
+
+<span class="comment"># Cloud Run services</span>
+<span class="cmd">gcloud run services list</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="task-list" id="tasks-gcp">
+        <li class="task-item" onclick="toggleTask(this,'tasks-gcp')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Install gcloud CLI and authenticate</h4><p>cloud.google.com/sdk — then gcloud init</p><span class="task-tag tag-green">Setup</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-gcp')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Explore GCP Console — find our running clusters</h4><p>GKE section → workloads → understand what's deployed</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-gcp')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand GCP Project structure</h4><p>Projects → folders → organization. How billing is segmented.</p><span class="task-tag tag-amber">Study</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 2.3</span>
+      <span class="phase-title">Azure — Core Services</span>
+      <span class="phase-meta">Microsoft Azure</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <ul class="feature-list">
+            <li><strong style="color:var(--text)">Azure Active Directory (AAD)</strong> — Identity and access. Important: SSO and enterprise auth flows live here</li>
+            <li><strong style="color:var(--text)">App Service</strong> — Managed hosting for web apps. Easy deploy from GitHub</li>
+            <li><strong style="color:var(--text)">AKS</strong> — Kubernetes on Azure. Similar to GKE but on Microsoft infra</li>
+            <li><strong style="color:var(--text)">Azure DevOps</strong> — CI/CD pipelines, repos, boards. Might integrate with our projects</li>
+            <li><strong style="color:var(--text)">Azure Monitor</strong> — Logs, metrics, alerts. Similar to CloudWatch</li>
+          </ul>
+        </div>
+        <div>
+          <div class="code-block">
+<span class="comment"># Azure CLI — login</span>
+<span class="cmd">az login</span>
+<span class="cmd">az account list --output table</span>
+<span class="cmd">az account set --subscription SUBID</span>
+
+<span class="comment"># List resource groups</span>
+<span class="cmd">az group list --output table</span>
+
+<span class="comment"># List App Services</span>
+<span class="cmd">az webapp list --output table</span>
+
+<span class="comment"># List AKS clusters</span>
+<span class="cmd">az aks list --output table</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="task-list" id="tasks-azure">
+        <li class="task-item" onclick="toggleTask(this,'tasks-azure')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Install Azure CLI and login</h4><p>docs.microsoft.com/en-us/cli/azure/install-azure-cli</p><span class="task-tag tag-green">Setup</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-azure')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand Azure AAD vs AWS IAM differences</h4><p>Write 3 key differences in your notes — important for cross-cloud security</p><span class="task-tag tag-amber">Study</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-azure')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Explore Azure Cost Analysis</h4><p>Cost Management → Cost Analysis — see how billing is tracked per service</p><span class="task-tag tag-blue">Reading</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box info-warn" style="margin-top:8px">
+    <strong>Multi-cloud tip:</strong> When something breaks, the first question is always "which cloud is this on?" Get in the habit of always knowing where each service lives. Keep a personal cheat sheet.
+  </div>
+</section>
+
+<!-- MODULE 3: DEV SERVICES -->
+<section class="section" id="sec-services">
+  <div class="section-header">
+    <div class="section-tag">Module 3</div>
+    <h2 class="section-title">Developer Services Stack</h2>
+    <p class="section-desc">These are the platforms that power the actual products — databases, CDN, deployment, DNS, email delivery. Each has a distinct job. Learn what it is before you touch the console.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card card-green">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-green" style="margin-bottom:0">🍃</div>
+        <div><h3 style="margin-bottom:0">MongoDB Atlas</h3><span class="task-tag tag-green" style="margin-top:4px;display:inline-block">NoSQL Database</span></div>
+      </div>
+      <p>Managed MongoDB — our primary NoSQL database. Hosts collections for most of our backend services. Clusters live on AWS by default.</p>
+      <div class="info-box info-tip" style="margin-top:10px">
+        <strong>Key concept:</strong> Documents (JSON), Collections (tables), Atlas Search (built-in full-text). Never store sensitive keys in collections.
+      </div>
+    </div>
+    <div class="card card-amber">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-amber" style="margin-bottom:0">🪐</div>
+        <div><h3 style="margin-bottom:0">PlanetScale</h3><span class="task-tag tag-amber" style="margin-top:4px;display:inline-block">MySQL-compatible DB</span></div>
+      </div>
+      <p>Serverless MySQL with branching — like Git but for databases. Production and staging are separate branches. Non-blocking schema changes are its superpower.</p>
+      <div class="info-box info-warn" style="margin-top:10px">
+        <strong>Gotcha:</strong> PlanetScale doesn't support foreign key constraints by default. Plan your schema accordingly.
+      </div>
+    </div>
+    <div class="card card-accent">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-blue" style="margin-bottom:0">🐰</div>
+        <div><h3 style="margin-bottom:0">Bunny CDN</h3><span class="task-tag tag-blue" style="margin-top:4px;display:inline-block">Content Delivery</span></div>
+      </div>
+      <p>Global CDN for static assets — images, videos, downloads. Extremely fast and cheap compared to CloudFront. Pull zones, push zones, stream CDN for video.</p>
+      <div class="info-box info-tip" style="margin-top:10px">
+        <strong>Use when:</strong> You need to serve media files globally fast. Point your storage bucket at a Bunny pull zone.
+      </div>
+    </div>
+    <div class="card card-green">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-green" style="margin-bottom:0">▲</div>
+        <div><h3 style="margin-bottom:0">Vercel</h3><span class="task-tag tag-green" style="margin-top:4px;display:inline-block">Frontend Deploy</span></div>
+      </div>
+      <p>Deploy Next.js and frontend apps in seconds. Git push → auto-deploy. Preview URLs for every PR. Edge functions, serverless functions, ISR all built in.</p>
+      <div class="code-block" style="margin-top:10px">
+<span class="cmd">vercel --prod</span> <span class="comment"># Deploy production</span>
+<span class="cmd">vercel dev</span>    <span class="comment"># Local with edge simulation</span>
+      </div>
+    </div>
+    <div class="card card-amber">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-amber" style="margin-bottom:0">🔶</div>
+        <div><h3 style="margin-bottom:0">Cloudflare</h3><span class="task-tag tag-amber" style="margin-top:4px;display:inline-block">DNS + Security</span></div>
+      </div>
+      <p>DNS management, DDoS protection, WAF, Workers (serverless at edge). All our domains point here. If a site goes down, check Cloudflare first.</p>
+      <div class="info-box info-important" style="margin-top:10px">
+        <strong>Proxy mode:</strong> Orange cloud = traffic through Cloudflare (protected). Grey cloud = DNS only (direct). Know the difference.
+      </div>
+    </div>
+    <div class="card card-purple">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="card-icon icon-purple" style="margin-bottom:0">✉️</div>
+        <div><h3 style="margin-bottom:0">SendGrid</h3><span class="task-tag tag-purple" style="margin-top:4px;display:inline-block">Transactional Email</span></div>
+      </div>
+      <p>API-based email delivery. Handles OTPs, password resets, notifications. Track delivery, bounces, opens. Domain authentication is critical — DKIM + SPF must be set.</p>
+      <div class="code-block" style="margin-top:10px">
+<span class="comment"># Test email send via API</span>
+<span class="cmd">curl -X POST \</span>
+<span class="cmd">  https://api.sendgrid.com/v3/mail/send \</span>
+<span class="cmd">  -H "Authorization: Bearer $SENDGRID_KEY" \</span>
+<span class="cmd">  -d '{"personalizations":[...]}'</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Tasks</span>
+      <span class="phase-title">Dev Services Hands-on Tasks</span>
+      <span class="phase-meta">Practice with each tool</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <ul class="task-list" id="tasks-services">
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Create a MongoDB Atlas cluster in sandbox</h4><p>Free tier M0, create a database and collection, insert a test document</p><span class="task-tag tag-green">MongoDB</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Browse PlanetScale dashboard — understand branches</h4><p>Find main/development branches, understand promotion flow</p><span class="task-tag tag-amber">PlanetScale</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Deploy a Hello World app on Vercel</h4><p>Create a Next.js app, push to GitHub, connect to Vercel — live URL in minutes</p><span class="task-tag tag-green">Vercel</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Check a domain's DNS in Cloudflare</h4><p>Go to DNS records for one of our domains, identify A, CNAME, MX records</p><span class="task-tag tag-amber">Cloudflare</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Understand SendGrid sender authentication</h4><p>Find DKIM and SPF records, understand why email authentication matters</p><span class="task-tag tag-purple">SendGrid</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-services')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Explore Bunny CDN pull zone setup</h4><p>Understand pull zone vs push zone and when each is used</p><span class="task-tag tag-blue">Bunny</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4: AI -->
+<section class="section" id="sec-ai">
+  <div class="section-header">
+    <div class="section-tag">Module 4</div>
+    <h2 class="section-title">AI & LLM Work</h2>
+    <p class="section-desc">We actively integrate AI into products and internal workflows. You need to understand the APIs, prompt engineering basics, model selection, and cost management.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="ai-card ai-claude">
+      <h3 style="color:var(--purple)">Anthropic — Claude</h3>
+      <p>Our primary AI for complex reasoning, writing, analysis, and code generation. Excellent at following detailed instructions.</p>
+      <ul class="feature-list">
+        <li>Models: Opus (most capable), Sonnet (balanced), Haiku (fast + cheap)</li>
+        <li>API: api.anthropic.com/v1/messages</li>
+        <li>Context window: up to 200K tokens</li>
+        <li>Best for: Long documents, complex instructions, code review</li>
+        <li>Cost: Haiku is ~20x cheaper than Opus — match to task</li>
+      </ul>
+    </div>
+    <div class="ai-card ai-openai">
+      <h3 style="color:var(--green)">OpenAI — GPT / GPT-4</h3>
+      <p>Strong general-purpose model. GPT-4o is fast and multimodal. We use for image understanding and certain integrations.</p>
+      <ul class="feature-list">
+        <li>Models: GPT-4o, GPT-4o-mini, GPT-4 Turbo</li>
+        <li>API: api.openai.com/v1/chat/completions</li>
+        <li>Strong multimodal: image + text input natively</li>
+        <li>Best for: Function calling, vision tasks, structured output</li>
+        <li>Cost: GPT-4o-mini for high-volume, GPT-4o for quality</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 4.1</span>
+      <span class="phase-title">API Key Management</span>
+      <span class="phase-meta">Critical — never expose keys</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <ul class="feature-list">
+            <li>API keys live in <strong style="color:var(--amber)">.env files</strong> — never in code</li>
+            <li>Never commit keys to Git — use .gitignore</li>
+            <li>Production keys go in AWS Secrets Manager or Vercel env vars</li>
+            <li>Rotate keys regularly — especially after any suspected exposure</li>
+            <li>Create separate keys per environment: dev / staging / prod</li>
+            <li>Set spending limits on OpenAI dashboard</li>
+          </ul>
+        </div>
+        <div>
+          <div class="code-block">
+<span class="comment"># .env.local (never commit this)</span>
+<span class="key">ANTHROPIC_API_KEY</span>=<span class="str">sk-ant-api03-...</span>
+<span class="key">OPENAI_API_KEY</span>=<span class="str">sk-proj-...</span>
+
+<span class="comment"># In code (Node.js)</span>
+<span class="cmd">const client = new Anthropic({</span>
+<span class="cmd">  apiKey: process.env.ANTHROPIC_API_KEY</span>
+<span class="cmd">});</span>
+
+<span class="comment"># .gitignore — always include</span>
+<span class="str">.env</span>
+<span class="str">.env.local</span>
+<span class="str">.env.*.local</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-box info-important">
+        <strong>If you accidentally commit a key:</strong> Immediately revoke it from the dashboard, generate a new one, force-push a cleaned commit history or contact the manager. Git history retains keys forever until cleaned.
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <span class="phase-num">Phase 4.2</span>
+      <span class="phase-title">Prompt Engineering Basics</span>
+      <span class="phase-meta">Getting good outputs</span>
+      <span class="phase-arrow">▾</span>
+    </div>
+    <div class="phase-body">
+      <div class="grid-2" style="margin:16px 0">
+        <div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:12px">Prompts are code — bad prompts = bad outputs. These principles apply to both Claude and GPT:</p>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Principle</th><th>Why it matters</th></tr>
+              <tr><td>Be specific</td><td>Vague prompts get vague answers</td></tr>
+              <tr><td>Give context</td><td>Models don't know your codebase</td></tr>
+              <tr><td>Set format</td><td>"Return JSON" avoids parsing hell</td></tr>
+              <tr><td>Use system prompt</td><td>Sets the AI's role and behavior</td></tr>
+              <tr><td>Few-shot examples</td><td>Show 2-3 examples for complex tasks</td></tr>
+              <tr><td>Temperature 0</td><td>For deterministic tasks (code, data)</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="code-block">
+<span class="comment">// Claude API call example</span>
+<span class="cmd">const response = await anthropic</span>
+<span class="cmd">  .messages.create({</span>
+<span class="key">  model:</span> <span class="str">"claude-haiku-4-5"</span>,
+<span class="key">  max_tokens:</span> <span class="cmd">1024</span>,
+<span class="key">  system:</span> <span class="str">"You are a JSON API.</span>
+<span class="str">    Return only valid JSON.</span>
+<span class="str">    No prose, no markdown."</span>,
+<span class="key">  messages:</span> [{
+<span class="key">    role:</span> <span class="str">"user"</span>,
+<span class="key">    content:</span> <span class="str">"Extract name and</span>
+<span class="str">      email from: John Doe</span>
+<span class="str">      &lt;john@example.com&gt;"</span>
+  }]
+<span class="cmd">});</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="task-list" id="tasks-ai">
+        <li class="task-item" onclick="toggleTask(this,'tasks-ai')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Make your first Claude API call</h4><p>Use Node.js or Python with the SDK — send a simple message and print the response</p><span class="task-tag tag-purple">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-ai')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Compare Haiku vs Sonnet on the same prompt</h4><p>Note the quality and latency difference — understand when to use each</p><span class="task-tag tag-purple">Study</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-ai')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Set up OpenAI API and run a test call</h4><p>Use GPT-4o-mini — compare structure to Claude API</p><span class="task-tag tag-green">Hands-on</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-ai')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Read our team's AI integration patterns doc</h4><p>Ask manager to share internal doc on how we use AI in production</p><span class="task-tag tag-amber">Reading</span></div>
+        </li>
+        <li class="task-item" onclick="toggleTask(this,'tasks-ai')">
+          <div class="task-check"></div>
+          <div class="task-content"><h4>Set a monthly spend limit on OpenAI</h4><p>OpenAI dashboard → Billing → Usage limits → Set $X hard limit</p><span class="task-tag tag-green">Setup</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST SECTION -->
+<section class="section" id="sec-checklist">
+  <div class="section-header">
+    <div class="section-tag">My Progress</div>
+    <h2 class="section-title">Task Checklist</h2>
+    <p class="section-desc">All tasks across all modules in one place. Tick them off as you complete them.</p>
+  </div>
+  <div id="master-checklist" style="margin-top:8px">
+    <p style="color:var(--text3);font-size:13px;font-family:var(--mono)">// Loading tasks...</p>
+  </div>
+</section>
+
+<!-- GLOSSARY SECTION -->
+<section class="section" id="sec-glossary">
+  <div class="section-header">
+    <div class="section-tag">Reference</div>
+    <h2 class="section-title">Glossary of Terms</h2>
+    <p class="section-desc">Cloud ops has a lot of jargon. When you hear something unfamiliar, look it up here first.</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:12px">// Infrastructure</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">IAM</td><td>Identity and Access Management — who can do what</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">VPC</td><td>Virtual Private Cloud — isolated network in cloud</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">SG</td><td>Security Group — firewall rules for instances</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">CDN</td><td>Content Delivery Network — serve files from nearest server</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">DNS</td><td>Domain Name System — maps domain to IP address</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">Load Balancer</td><td>Distributes traffic across multiple servers</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">K8s / Kubernetes</td><td>Container orchestration platform</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">Pod</td><td>Smallest unit in Kubernetes — runs containers</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">Namespace</td><td>Logical separation within a K8s cluster</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--accent)">Ingress</td><td>K8s HTTP routing — external → services</td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:12px;font-family:var(--mono);color:var(--text3);margin-bottom:12px">// DevOps & AI</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">CI/CD</td><td>Automated build, test, and deploy pipeline</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">IaC</td><td>Infrastructure as Code — Terraform, Pulumi</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">SLA/SLO</td><td>Uptime promises — 99.9% = 8.7 hours downtime/year</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">RTO / RPO</td><td>Recovery time / Recovery point objectives</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">LLM</td><td>Large Language Model — GPT, Claude, etc.</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">Token</td><td>Unit of text LLMs process — ~¾ of a word</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">Context window</td><td>Max tokens a model can process at once</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">DKIM</td><td>Email signing key — proves email is authentic</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">SPF</td><td>Email sender policy — allowed sending servers</td></tr>
+          <tr><td style="font-family:var(--mono);font-size:11px;color:var(--green)">WAF</td><td>Web Application Firewall — filters malicious traffic</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+const SECTIONS={home:'sec-home',week:'sec-week',onboarding:'sec-onboarding',cloud:'sec-cloud',services:'sec-services',ai:'sec-ai',checklist:'sec-checklist',glossary:'sec-glossary'};
+const TASKLISTS=['tasks-email','tasks-workfast','tasks-asset','tasks-aws','tasks-gcp','tasks-azure','tasks-services','tasks-ai'];
+const taskState={};
+
+function nav(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const sec=document.getElementById(SECTIONS[id]);
+  if(sec)sec.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');
+  });
+  if(id==='checklist')renderMasterChecklist();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function togglePhase(header){
+  const body=header.nextElementSibling;
+  body.classList.toggle('open');
+  header.classList.toggle('expanded');
+}
+
+function toggleTask(item,listId){
+  const check=item.querySelector('.task-check');
+  const isDone=check.classList.contains('done');
+  if(isDone){check.classList.remove('done');item.classList.remove('done');}
+  else{check.classList.add('done');item.classList.add('done');}
+  updateProgress();
+}
+
+function updateProgress(){
+  let total=0,done=0;
+  document.querySelectorAll('.task-item').forEach(item=>{
+    total++;
+    if(item.classList.contains('done'))done++;
+  });
+  const pct=total>0?Math.round((done/total)*100):0;
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('check-count').textContent=done+'/'+total;
+}
+
+function renderMasterChecklist(){
+  const container=document.getElementById('master-checklist');
+  const modules=[
+    {name:'Module 1 — Onboarding',color:'tag-blue',lists:['tasks-email','tasks-workfast','tasks-asset']},
+    {name:'Module 2 — Multi-Cloud',color:'tag-green',lists:['tasks-aws','tasks-gcp','tasks-azure']},
+    {name:'Module 3 — Dev Services',color:'tag-amber',lists:['tasks-services']},
+    {name:'Module 4 — AI & LLM',color:'tag-purple',lists:['tasks-ai']}
+  ];
+  let html='';
+  modules.forEach(mod=>{
+    let tasks=[];
+    mod.lists.forEach(listId=>{
+      const list=document.getElementById(listId);
+      if(list)list.querySelectorAll('.task-item').forEach(item=>{
+        const h4=item.querySelector('h4');
+        const isDone=item.classList.contains('done');
+        tasks.push({text:h4?h4.textContent:'',done:isDone,item});
+      });
+    });
+    const done=tasks.filter(t=>t.done).length;
+    html+=`<div class="card" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="task-tag ${mod.color}">${mod.name}</span><span style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-left:auto">${done}/${tasks.length} done</span></div>`;
+    tasks.forEach((t,i)=>{
+      html+=`<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:${t.done?'var(--text3)':'var(--text2)'};${t.done?'text-decoration:line-through':''}">`
+      html+=`<div style="width:16px;height:16px;border:1.5px solid ${t.done?'var(--green)':'var(--border2)'};border-radius:3px;background:${t.done?'var(--green-dim)':'var(--bg3)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:var(--green)">${t.done?'✓':''}</div>`;
+      html+=`<span>${t.text}</span></div>`;
+    });
+    html+='</div>';
+  });
+  container.innerHTML=html;
+}
+
+// Scroll top visibility
+window.addEventListener('scroll',()=>{
+  const btn=document.querySelector('.scroll-top');
+  if(window.scrollY>300)btn.classList.add('visible');
+  else btn.classList.remove('visible');
+},true);
+
+// Sync scroll for sticky sidebar sections
+document.querySelector('.main').addEventListener('scroll',function(){
+  const btn=document.querySelector('.scroll-top');
+  if(this.scrollTop>300)btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+updateProgress();
+</script>
+</body>
+</html>
